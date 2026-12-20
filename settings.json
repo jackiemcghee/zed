@@ -1,0 +1,512 @@
+// Zed settings (written against the Zed v1.32.0 docs) for someone moving from
+// WebStorm / GoLand / RustRover / PhpStorm.
+// Copy the contents into ~/.config/zed/settings.json. Zed accepts comments and trailing commas.
+// Settings that just repeat Zed's defaults are left out to keep this file short.
+{
+  // ───────────────────────── Keymap & general feel ─────────────────────────
+  // Zed's own default keymap: Ctrl+P (file finder), Ctrl+Shift+P (command palette),
+  // Ctrl+T (project symbols), F12 (go to definition), Ctrl+. (code actions), F2 (rename).
+  "base_keymap": "Zed",
+  "vim_mode": false,
+
+  // JetBrains saves silently when you leave the window or switch files.
+  "autosave": "on_focus_change",
+  "restore_on_startup": "last_session",
+
+  // ───────────────────────── Appearance ─────────────────────────
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "JetBrains Islands Dark"
+  },
+  "icon_theme": "Zed (Default)",
+
+  // JetBrains Mono ships inside the IDEs but not always system-wide. Install it
+  // (e.g. your distro's fonts-jetbrains-mono package) or remove this line to use Zed's default.
+  "buffer_font_family": "JetBrains Mono NL",
+  "buffer_font_size": 16,
+  "buffer_line_height": "comfortable",
+  "ui_font_size": 15,
+  "ui_font_family": "JetBrains Mono NL",
+
+  "cursor_blink": false,
+  "current_line_highlight": "all",
+  "relative_line_numbers": "disabled",
+  "show_whitespaces": "selection",
+  "show_wrap_guides": false, // rulers off (per-language wrap_guides below are hidden too)
+  "preferred_line_length": 120,
+
+  // JetBrains-style "sticky lines": the enclosing class/function stays pinned at the top.
+  "sticky_scroll": { "enabled": true },
+  // Semantic highlighting from the language server, layered on top of tree-sitter colours.
+  "semantic_tokens": "combined",
+  // Run/test/references lenses above functions (gopls, rust-analyzer and others).
+  "code_lens": "on",
+
+  "indent_guides": {
+    "enabled": false,
+    "coloring": "indent_aware",
+    "background_coloring": "disabled"
+  },
+
+  "minimap": {
+    "show": "never",
+    "thumb": "hover"
+  },
+
+  "scrollbar": {
+    "show": "auto",
+    "git_diff": true,
+    "search_results": true,
+    "selected_symbol": true,
+    "diagnostics": "all"
+  },
+
+  // Breadcrumbs = JetBrains' navigation bar; code_actions adds the lightbulb button.
+  "toolbar": {
+    "breadcrumbs": true,
+    "quick_actions": true,
+    "selections_menu": true,
+    "code_actions": true
+  },
+
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+    "show_diagnostics": "errors",
+    "close_position": "right"
+  },
+  // Single-click opens a preview tab (like JetBrains' preview tab); editing or double-click keeps it.
+  "preview_tabs": {
+    "enabled": true,
+    "enable_preview_from_project_panel": true,
+    "enable_preview_from_file_finder": true,
+    "enable_preview_file_from_code_navigation": true
+  },
+
+  // Go to definition / find references / implementations open in a popup picker with a
+  // preview, like JetBrains, rather than a multi-buffer.
+  "lsp_results_location": "picker",
+
+  // ───────────────────────── Panels (tool windows) ─────────────────────────
+  "project_panel": {
+    "dock": "left",
+    "button": true,
+    "auto_reveal_entries": true, // "Always select opened file"
+    "auto_fold_dirs": true, // compact middle packages, as in GoLand / WebStorm
+    "git_status": true,
+    "file_icons": true,
+    "folder_indicator": "icon",
+    "sort_mode": "directories_first",
+    "indent_guides": { "show": "always" }
+  },
+  // Outline panel = JetBrains "Structure" tool window.
+  "outline_panel": {
+    "dock": "right",
+    "button": true,
+    "auto_reveal_entries": true,
+    "git_status": true
+  },
+  "git_panel": {
+    "dock": "left",
+    "button": true,
+    "status_style": "icon",
+    "group_by": "status"
+  },
+  "terminal": {
+    "dock": "bottom",
+    "copy_on_select": false,
+    "working_directory": "current_project_directory",
+    "blinking": "off",
+    "toolbar": { "breadcrumbs": true }
+  },
+
+  // ───────────────────────── Git (VCS integration) ─────────────────────────
+  "git": {
+    "git_gutter": "tracked_files",
+    "inline_blame": {
+      "enabled": true, // like "Annotate with Git Blame" for the current line
+      "location": "inline", // or "status_bar" for a quieter editor
+      "delay_ms": 600,
+      "show_commit_summary": true
+    },
+    "auto_fetch": { "enabled": true, "interval_secs": 300 }
+  },
+
+  // ───────────────────────── Editing behaviour ─────────────────────────
+  // Format on save is off by default in Zed; turn it on (per-language overrides below).
+  "format_on_save": "on",
+  // Spell/grammar checking (Harper) is off everywhere except Markdown and Plain Text,
+  // which switch it back on below. Languages with their own "language_servers" list
+  // also exclude it, because a per-language list replaces this one.
+  "language_servers": ["!harper-ls", "..."],
+  // Prettier options for Zed's bundled Prettier. A project's own .prettierrc still wins.
+  // Each language below that sets "prettier" repeats these, because a per-language value
+  // replaces this one rather than merging with it.
+  "prettier": { "singleQuote": true, "trailingComma": "none" },
+  "remove_trailing_whitespace_on_save": true,
+  "ensure_final_newline_on_save": true,
+  "tab_size": 2,
+  "hard_tabs": false,
+  "soft_wrap": "none",
+
+  "auto_signature_help": true, // parameter info pops up automatically, as in JetBrains
+  "show_signature_help_after_edits": true,
+  "show_completions_on_input": true,
+  "show_completion_documentation": true,
+  "completion_menu_item_kind": "symbol", // show the kind icon (method, field, class) like JetBrains
+  "hover_popover_enabled": true,
+  "hover_popover_delay": 300,
+  "use_autoclose": true,
+  "use_auto_surround": true,
+  "linked_edits": true, // rename matching HTML/JSX tag as you type
+  "jsx_tag_auto_close": { "enabled": true },
+  "search": {
+    "whole_word": false,
+    "case_sensitive": false,
+    "include_ignored": false,
+    "regex": false
+  },
+  "seed_search_query_from_cursor": "selection",
+
+  // Inlay hints are off by default in Zed; JetBrains shows parameter names & types inline.
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true,
+    "show_background": false,
+    "edit_debounce_ms": 700,
+    "scroll_debounce_ms": 50
+  },
+
+  // Inline error/warning text at the end of the line (like JetBrains' inspection highlights).
+  // Off by default in Zed.
+  "diagnostics": {
+    "include_warnings": true,
+    "inline": {
+      "enabled": true,
+      "update_debounce_ms": 150,
+      "padding": 4,
+      "min_column": 0
+    }
+  },
+
+  // Files you never want in the file finder / search. "..." keeps Zed's default list.
+  "file_scan_exclusions": ["...", "**/.idea", "**/node_modules", "**/target", "**/dist", "**/.next", "**/coverage"],
+
+  "file_types": {
+    "Dockerfile": ["Dockerfile.*", "*.dockerfile"],
+    "JSONC": ["tsconfig*.json", "jsconfig*.json", ".eslintrc.json", "**/.zed/*.json"],
+    "Markdown": ["*.mdx", "*.markdown", "README", "CHANGELOG"]
+  },
+
+  // ───────────────────────── Markdown preview (reading) ─────────────────────────
+  "markdown_preview": {
+    "open_markdown_files_in_preview": false, // set true to open .md files straight into the rendered view
+    "limit_content_width": true,
+    "max_width": 860,
+    "heading_font_weight": 600
+  },
+
+  // ───────────────────────── Extensions (auto-installed) ─────────────────────────
+  // See z-packages.md for what each one does.
+  "auto_install_extensions": {
+    // Markdown
+    "markdown-oxide": true,
+    "harper": true,
+    "mermaid": true,
+    // Web
+    "html": true,
+    "emmet": true,
+    "graphql": true,
+    // Go
+    "golangci-lint": true,
+    "templ": true,
+    // Rust & config files
+    "toml": true,
+    // PHP (open-source Phpactor language server, no licence key)
+    "php": true,
+    // General tooling
+    "dockerfile": true,
+    "docker-compose": true,
+    "git-firefly": true,
+    "sql": true,
+    "make": true,
+    "xml": true,
+    "proto": true,
+    "ini": true,
+    "log": true,
+    "csv": true,
+    // Look & feel
+    "material-icon-theme": true,
+    "jetbrains-themes": true
+  },
+
+  // ───────────────────────── Language-specific settings ─────────────────────────
+  // Note: a per-language value replaces the top-level one entirely; they are never merged.
+  "languages": {
+    // JS / TS: Prettier on save (Zed's bundled Prettier, using your project's config and
+    // installed version), then ESLint --fix, like WebStorm's "Run eslint --fix on save".
+    // If you'd rather call a Prettier on your PATH, replace "formatter" with:
+    //   { "external": { "command": "prettier", "arguments": ["--stdin-filepath", "{buffer_path}"] } }
+    "JavaScript": {
+      "tab_size": 2,
+      "formatter": "auto",
+      "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.eslint": true },
+      "language_servers": [
+        "vtsls",
+        "eslint",
+        "tailwindcss-language-server",
+        "!typescript-language-server",
+        "!harper-ls",
+        "..."
+      ]
+    },
+    "TypeScript": {
+      "tab_size": 2,
+      "formatter": "auto",
+      "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.eslint": true },
+      "language_servers": [
+        "vtsls",
+        "eslint",
+        "tailwindcss-language-server",
+        "!typescript-language-server",
+        "!harper-ls",
+        "..."
+      ]
+    },
+    "TSX": {
+      "tab_size": 2,
+      "formatter": "auto",
+      "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.eslint": true },
+      "language_servers": [
+        "vtsls",
+        "eslint",
+        "tailwindcss-language-server",
+        "!typescript-language-server",
+        "!harper-ls",
+        "..."
+      ]
+    },
+    "JSON": { "tab_size": 2, "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" } },
+    "JSONC": { "tab_size": 2, "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" } },
+    "CSS": { "tab_size": 2, "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" } },
+    "HTML": { "tab_size": 2, "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" } },
+    "YAML": { "tab_size": 2, "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" } },
+
+    // Go: gofumpt + goimports via gopls (GoLand's "Optimize imports" + gofmt on save).
+    "Go": {
+      "tab_size": 4,
+      "hard_tabs": true,
+      "formatter": "language_server",
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.organizeImports": true },
+      "language_servers": ["gopls", "golangci-lint", "!harper-ls", "..."]
+    },
+    "Go Mod": { "hard_tabs": true, "tab_size": 4 },
+
+    // Rust: rustfmt via rust-analyzer on save.
+    "Rust": {
+      "tab_size": 4,
+      "formatter": "language_server",
+      "format_on_save": "on",
+      "preferred_line_length": 100,
+      "wrap_guides": [100]
+    },
+    "TOML": { "tab_size": 2 },
+
+    // PHP (PhpStorm-like, all free and open source):
+    //  - Phpactor (Zed's default, open source) for completion, navigation, rename,
+    //    refactoring and diagnostics. Intelephense, PHP Tools and PHPantom are excluded.
+    //  - Prettier with the PHP plugin formats on save, via Zed's bundled Prettier.
+    "PHP": {
+      "tab_size": 4,
+      "hard_tabs": false,
+      "preferred_line_length": 120,
+      "wrap_guides": [120],
+      "formatter": "auto",
+      "prettier": {
+        "allowed": true,
+        "plugins": ["@prettier/plugin-php"],
+        "parser": "php",
+        "singleQuote": true,
+        "trailingComma": "none"
+      },
+      "format_on_save": "on",
+      "language_servers": ["phpactor", "!intelephense", "!phptools", "!phpantom", "!harper-ls", "..."]
+    },
+
+    // Markdown: wrapped prose, Prettier formatting, trailing double-space line breaks
+    // preserved, list continuation, grammar/spell checking.
+    "Markdown": {
+      "tab_size": 2,
+      "soft_wrap": "editor_width",
+      "show_wrap_guides": false,
+      "formatter": "auto",
+      "prettier": { "allowed": true, "singleQuote": true, "trailingComma": "none" },
+      "format_on_save": "on",
+      "remove_trailing_whitespace_on_save": false,
+      "extend_list_on_newline": true,
+      "indent_list_on_tab": true,
+      "show_whitespaces": "boundary",
+      "show_edit_predictions": false,
+      "completions": { "words": "disabled" },
+      "language_servers": ["markdown-oxide", "harper-ls", "..."]
+    },
+
+    // Plain text files: soft wrap and spell/grammar checking.
+    "Plain Text": {
+      "soft_wrap": "editor_width",
+      "language_servers": ["harper-ls", "..."]
+    },
+
+    "Shell Script": { "tab_size": 2 },
+    "Dockerfile": { "tab_size": 4 }
+  },
+
+  // ───────────────────────── Language servers ─────────────────────────
+  "lsp": {
+    // RustRover-like: Clippy on save, rich inlay hints, proc-macros, all features.
+    "rust-analyzer": {
+      "initialization_options": {
+        "check": { "command": "clippy" },
+        "cargo": { "allFeatures": true, "buildScripts": { "enable": true } },
+        "procMacro": { "enable": true },
+        "imports": { "granularity": { "group": "module" }, "prefix": "crate" },
+        "inlayHints": {
+          "maxLength": null,
+          "lifetimeElisionHints": { "enable": "skip_trivial", "useParameterNames": true },
+          "closureReturnTypeHints": { "enable": "always" },
+          "chainingHints": { "enable": true },
+          "parameterHints": { "enable": true },
+          "typeHints": { "enable": true }
+        },
+        "completion": { "autoimport": { "enable": true }, "postfix": { "enable": true } }
+      }
+    },
+
+    // GoLand-like: gofumpt, staticcheck inspections, inlay hints, code lenses.
+    "gopls": {
+      "initialization_options": {
+        "gofumpt": true,
+        "staticcheck": true,
+        "usePlaceholders": true,
+        "completeUnimported": true,
+        "analyses": {
+          "unusedparams": true,
+          "unusedwrite": true,
+          "nilness": true,
+          "shadow": true,
+          "useany": true
+        },
+        "codelenses": {
+          "generate": true,
+          "regenerate_cgo": true,
+          "test": true,
+          "tidy": true,
+          "upgrade_dependency": true,
+          "vendor": true
+        },
+        "hints": {
+          "assignVariableTypes": true,
+          "compositeLiteralFields": true,
+          "compositeLiteralTypes": true,
+          "constantValues": true,
+          "functionTypeParameters": true,
+          "parameterNames": true,
+          "rangeVariableTypes": true
+        }
+      }
+    },
+
+    // WebStorm-like inlay hints & import behaviour for TS / JS.
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "preferences": {
+            "importModuleSpecifier": "shortest",
+            "preferTypeOnlyAutoImports": true
+          },
+          "updateImportsOnFileMove": { "enabled": "always" },
+          "inlayHints": {
+            "parameterNames": { "enabled": "literals", "suppressWhenArgumentMatchesName": true },
+            "parameterTypes": { "enabled": true },
+            "variableTypes": { "enabled": false },
+            "propertyDeclarationTypes": { "enabled": true },
+            "functionLikeReturnTypes": { "enabled": true },
+            "enumMemberValues": { "enabled": true }
+          }
+        },
+        "javascript": {
+          "updateImportsOnFileMove": { "enabled": "always" },
+          "inlayHints": {
+            "parameterNames": { "enabled": "literals", "suppressWhenArgumentMatchesName": true },
+            "parameterTypes": { "enabled": true },
+            "functionLikeReturnTypes": { "enabled": true }
+          }
+        }
+      }
+    },
+
+    "eslint": {
+      "settings": {
+        "workingDirectory": { "mode": "auto" },
+        "problems": { "shortenToSingleLine": false }
+      }
+    },
+
+    // Phpactor (open source, no licence). Phpactor's own config keys are dotted names.
+    // To get PHPStan, Psalm or PHP-CS-Fixer diagnostics in the editor (like PhpStorm's
+    // quality tools), install them in the project with Composer and flip these to true.
+    "phpactor": {
+      "initialization_options": {
+        "language_server_phpstan.enabled": false,
+        "language_server_psalm.enabled": false,
+        "language_server_php_cs_fixer.enabled": false,
+        "language_server_worse_reflection.inlay_hints.enable": true,
+        "language_server_worse_reflection.inlay_hints.types": true,
+        "language_server_worse_reflection.inlay_hints.params": true
+      }
+    },
+
+    // Tailwind completions in PHP/Blade templates as well as JS/TS.
+    "tailwindcss-language-server": {
+      "settings": {
+        "includeLanguages": { "php": "html", "blade": "html" },
+        "experimental": {
+          "classRegex": ["class=\"([^\"]*)\"", "class='([^']*)'", "@class\\(\\[([^\\]]*)\\]\\)"]
+        }
+      }
+    },
+
+    // Grammar & spelling (Harper): British English. Runs only in Markdown and
+    // Plain Text files (see "language_servers" above).
+    "harper-ls": {
+      "settings": {
+        "harper-ls": {
+          "dialect": "British",
+          "userDictPath": "~/.config/harper-ls/dictionary.txt",
+          "diagnosticSeverity": "hint",
+          "isolateEnglish": true,
+          "markdown": { "IgnoreLinkTitle": true },
+          "linters": {
+            "SpellCheck": true,
+            "SentenceCapitalization": true,
+            "RepeatedWords": true,
+            "LongSentences": false,
+            "ToDoHyphen": false
+          }
+        }
+      }
+    }
+    // markdown-oxide (wiki-links, backlinks, heading completion) is configured per
+    // notes folder with a .moxide.toml file rather than here; see z-packages.md.
+  }
+}
