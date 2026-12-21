@@ -6,6 +6,11 @@
   // ───────────────────────── Keymap & general feel ─────────────────────────
   // Zed's own default keymap: Ctrl+P (file finder), Ctrl+Shift+P (command palette),
   // Ctrl+T (project symbols), F12 (go to definition), Ctrl+. (code actions), F2 (rename).
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
   "base_keymap": "Zed",
   "vim_mode": false,
 
